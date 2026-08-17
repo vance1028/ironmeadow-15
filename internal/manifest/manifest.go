@@ -83,7 +83,7 @@ func (m *Manifest) FindByID(id string) (*Item, bool) {
 // NormalizeHash strips any algorithm prefix (e.g. "sha256:") from a hash string.
 func NormalizeHash(h string) string {
 	h = strings.TrimSpace(h)
-	lower := h
+	lower := strings.ToLower(h)
 	for _, prefix := range []string{"sha256:", "sha512:"} {
 		if strings.HasPrefix(lower, prefix) {
 			return h[len(prefix):]
